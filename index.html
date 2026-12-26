@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDU FUTURE — Smart School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- KIRISH VA RO‘YXATDAN O‘TISH -->
+<main id="authView" class="auth-shell">
+  <section class="auth-art">
+    <div class="brand light">
+      <span class="brand-icon">E</span>
+      <span>EDU FUTURE<small>SMART SCHOOL</small></span>
+    </div>
+    <div>
+      <span class="eyebrow">BILIM — KELAJAK POYDEVORI</span>
+      <h1>Ta’limning yangi imkoniyatlarini <span>kashf eting.</span></h1>
+      <p>O‘quvchi, ota-ona va o‘qituvchilar uchun yagona raqamli ta’lim platformasi.</p>
+    </div>
+    <small>O‘rganing. Rivojlaning. Yuksaling.</small>
+  </section>
+
+  <section class="auth-side">
+    <div class="auth-card">
+      <div class="brand dark">
+        <span class="brand-icon">E</span>
+        <span>EDU FUTURE<small>SMART SCHOOL</small></span>
+      </div>
+
+      <span class="eyebrow">XUSH KELIBSIZ</span>
+      <h2 id="authTitle">Tizimga kirish</h2>
+      <p id="authSubtitle">Hisobingizga kirib, ta’limni davom ettiring.</p>
+
+      <form id="loginForm">
+        <label>Email manzil
+          <input type="email" name="email" placeholder="name@example.com" required>
+        </label>
+        <label>Parol
+          <input type="password" name="password" placeholder="Parolingiz" required>
+        </label>
+        <button class="primary-btn" type="submit">Tizimga kirish →</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <label>To‘liq ism
+          <input name="name" placeholder="Ism Familiya" required>
+        </label>
+        <label>Email manzil
+          <input type="email" name="email" placeholder="name@example.com" required>
+        </label>
+        <label>Parol
+          <input type="password" name="password" minlength="6" placeholder="Kamida 6 ta belgi" required>
+        </label>
+        <label>Hisob turi
+          <select name="role" id="registerRole">
+            <option value="student">O‘quvchi</option>
+            <option value="parent">Ota-ona</option>
+            <option value="teacher">O‘qituvchi</option>
+          </select>
+        </label>
+        <label id="gradeField">Sinf
+          <select name="grade">
+            <option value="1">1-sinf</option>
+            <option value="2">2-sinf</option>
+            <option value="3">3-sinf</option>
+            <option value="4">4-sinf</option>
+            <option value="5">5-sinf</option>
+            <option value="6">6-sinf</option>
+            <option value="7">7-sinf</option>
+            <option value="8">8-sinf</option>
+            <option value="9">9-sinf</option>
+            <option value="10">10-sinf</option>
+            <option value="11">11-sinf</option>
+          </select>
+        </label>
+        <button class="primary-btn" type="submit">Ro‘yxatdan o‘tish →</button>
+      </form>
+
+      <p class="switch-line">
+        <span id="switchText">Hisobingiz yo‘qmi?</span>
+        <button id="switchAuth" type="button">Ro‘yxatdan o‘tish</button>
+      </p>
+      <p id="authMessage" class="error-message"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ASOSIY TIZIM -->
+<div id="appView" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand dark">
+      <span class="brand-icon">E</span>
+      <span>EDU FUTURE<small>SMART SCHOOL</small></span>
+    </a>
+
+    <p class="menu-title">ASOSIY MENYU</p>
+
+    <nav>
+      <button class="nav active" data-page="dashboard">⌂ <span>Bosh sahifa</span></button>
+      <button class="nav" data-page="schedule">▦ <span>Dars jadvali</span></button>
+      <button class="nav" data-page="grades">◈ <span>Baholar</span></button>
+      <button class="nav" data-page="attendance">✓ <span>Davomat</span></button>
+      <button class="nav" data-page="library">▤ <span>Kutubxona</span></button>
+      <button class="nav" data-page="gps" id="gpsNav">⌖ <span>Joylashuv</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <b>Yordam kerakmi?</b>
+        <p>Biz bilan bog‘laning.</p>
+        <a href="mailto:support@edufuture.uz">Yordam olish →</a>
+      </div>
+      <button id="logoutBtn" class="logout">↪ Chiqish</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuToggle" class="menu-toggle">☰</button>
+      <div>
+        <small class="eyebrow">EDU FUTURE / SMART SCHOOL</small>
+        <h2 id="pageTitle">Bosh sahifa</h2>
+      </div>
+      <div class="user-info">
+        <div class="avatar" id="userAvatar">U</div>
+        <div>
+          <b id="userName">Foydalanuvchi</b>
+          <small id="userRole"></small>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="hero">
+        <div>
+          <small>BUGUNGI KUN — YANGI IMKONIYAT</small>
+          <h1>Salom, <span id="welcomeName">do‘stim</span>!</h1>
+          <p>Bugun ham bilim sari yana bir qadam tashlang.</p>
+          <button class="white-btn" data-page="schedule">Dars jadvalini ko‘rish →</button>
+        </div>
+        <div class="hero-symbol">✦</div>
+      </div>
+
+      <div class="section-title">
+        <div>
+          <small class="eyebrow">UMUMIY MA’LUMOT</small>
+          <h2>Ta’lim ko‘rsatkichlari</h2>
+        </div>
+      </div>
+
+      <div class="stats">
+        <article class="stat">
+          <span>▦</span>
+          <small>Darslar</small>
+          <strong id="statLessons">0</strong>
+          <p>Jadvaldagi darslar</p>
+        </article>
+        <article class="stat">
+          <span>◈</span>
+          <small>Baholar</small>
+          <strong id="statGrades">0</strong>
+          <p>Kiritilgan natijalar</p>
+        </article>
+        <article class="stat">
+          <span>✓</span>
+          <small>Davomat yozuvlari</small>
+          <strong id="statAttendance">0</strong>
+          <p>Davomat tarixi</p>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Bugungi darslar</h3>
+            <button class="link-btn" data-page="schedule">Barchasi →</button>
+          </div>
+          <div id="dashboardLessons"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><h3>Tezkor bo‘limlar</h3></div>
+          <div class="quick-links">
+            <button data-page="grades">◈ <span>Baholarim<small>Natijalarni ko‘rish</small></span></button>
+            <button data-page="attendance">✓ <span>Davomat<small>Qatnashuv tarixi</small></span></button>
+            <button data-page="library">▤ <span>Kutubxona<small>O‘quv materiallari</small></span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- JADVAL -->
+    <section class="page" id="page-schedule">
+      <div class="section-title">
+        <div><small class="eyebrow">HAFTALIK REJA</small><h2>Dars jadvali</h2></div>
+      </div>
+      <article class="panel"><div id="scheduleList"></div></article>
+
+      <article class="panel teacher-only hidden">
+        <h3>Yangi dars qo‘shish</h3>
+        <form id="lessonForm" class="form-grid">
+          <input name="title" placeholder="Dars nomi" required>
+          <input name="subject" placeholder="Fan" required>
+          <input name="grade" placeholder="Sinf (masalan 7)" required>
+          <select name="day">
+            <option>Dushanba</option><option>Seshanba</option>
+            <option>Chorshanba</option><option>Payshanba</option>
+            <option>Juma</option><option>Shanba</option>
+          </select>
+          <input name="start_time" type="time" required>
+          <input name="end_time" type="time" required>
+          <input name="room" placeholder="Xona">
+          <button class="primary-btn">Darsni saqlash</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- BAHOLAR -->
+    <section class="page" id="page-grades">
+      <div class="section-title"><div><small class="eyebrow">O‘ZLASHTIRISH</small><h2>Baholar</h2></div></div>
+      <article class="panel"><div id="gradesList"></div></article>
+
+      <article class="panel teacher-only hidden">
+        <h3>O‘quvchiga baho qo‘yish</h3>
+        <form id="gradeForm" class="form-grid">
+          <select name="student_id" id="gradeStudent" required>
+            <option value="">O‘quvchini tanlang</option>
+          </select>
+          <input name="subject" placeholder="Fan" required>
+          <input name="score" type="number" min="0" max="100" placeholder="Baho 0–100" required>
+          <input name="note" placeholder="Izoh">
+          <button class="primary-btn">Bahoni saqlash</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- DAVOMAT -->
+    <section class="page" id="page-attendance">
+      <div class="section-title"><div><small class="eyebrow">NAZORAT</small><h2>Davomat</h2></div></div>
+      <article class="panel"><div id="attendanceList"></div></article>
+
+      <article class="panel teacher-only hidden">
+        <h3>Davomat belgilash</h3>
+        <form id="attendanceForm" class="form-grid">
+          <select name="student_id" id="attendanceStudent" required>
+            <option value="">O‘quvchini tanlang</option>
+          </select>
+          <input name="day" type="date" required>
+          <select name="status">
+            <option value="present">Qatnashdi</option>
+            <option value="absent">Kelmagan</option>
+            <option value="late">Kechikdi</option>
+          </select>
+          <input name="note" placeholder="Izoh">
+          <button class="primary-btn">Davomatni saqlash</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- KUTUBXONA -->
+    <section class="page" id="page-library">
+      <div class="section-title"><div><small class="eyebrow">BILIM MANBAI</small><h2>Elektron kutubxona</h2></div></div>
+      <div id="materialsList" class="materials-grid"></div>
+
+      <article class="panel teacher-only hidden">
+        <h3>Material qo‘shish</h3>
+        <form id="materialForm" class="form-grid">
+          <input name="title" placeholder="Material nomi" required>
+          <input name="subject" placeholder="Fan" required>
+          <input name="description" placeholder="Izoh">
+          <input name="url" type="url" placeholder="https://..." required>
+          <button class="primary-btn">Materialni joylash</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- GPS -->
+    <section class="page" id="page-gps">
+      <div class="section-title"><div><small class="eyebrow">XAVFSIZLIK</small><h2>Joylashuv xizmati</h2></div></div>
+
+      <article class="panel student-only hidden">
+        <h3>Joylashuvni ulashish</h3>
+        <p>Joylashuv faqat sizning roziligingiz bilan ulashiladi. Istalgan vaqtda o‘chirishingiz mumkin.</p>
+        <label class="consent">
+          <input type="checkbox" id="gpsConsent">
+          Joylashuvimni ota-onam bilan ulashishga roziman.
+        </label>
+        <p id="gpsStatus"></p>
+      </article>
+
+      <article class="panel parent-only hidden">
+        <h3>Farzandingizni bog‘lash</h3>
+        <form id="linkChildForm" class="form-grid">
+          <input type="email" name="student_email" placeholder="Farzandingiz emaili" required>
+          <button class="primary-btn">Farzandni bog‘lash</button>
+        </form>
+        <div id="childrenList"></div>
+      </article>
+
+      <article class="panel parent-only hidden">
+        <h3>Farzand joylashuvi</h3>
+        <div id="childLocations">Farzandingizni avval profilingizga bog‘lang.</div>
+      </article>
+
+      <article class="panel teacher-only hidden">
+        <h3>Joylashuv xizmati</h3>
+        <p>O‘qituvchi hisobida GPS ma’lumotlari ko‘rsatilmaydi.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div><b>EDU FUTURE</b><p>Ta’lim va muloqot uchun yagona raqamli makon.</p></div>
+      <div><b>Bo‘limlar</b><a data-page="schedule">Dars jadvali</a><a data-page="library">Kutubxona</a></div>
+      <div><b>Aloqa</b><a href="mailto:support@edufuture.uz">support@edufuture.uz</a><span>Dushanba–Juma, 08:00–18:00</span></div>
+      <small class="copyright">© 2026 EDU FUTURE. Barcha huquqlar himoyalangan.</small>
+    </footer>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
